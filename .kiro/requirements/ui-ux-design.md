@@ -40,7 +40,10 @@
 ### 5. History/Charts
 - **Time Period Selector:** Tabs or buttons (1M, 3M, 6M, 1Y)
 - **Category Filter:** Checkboxes or chips to toggle categories
-- **Chart:** Line or bar chart showing spending over time
+- **Charts:**
+  - **Line/Bar Chart:** Spending over time
+  - **Pie Chart:** Current month breakdown by category
+  - Toggle between chart types
 - **Transaction List:** Recent transactions below chart
   - Date, Category, Amount
   - Edit/Delete icons

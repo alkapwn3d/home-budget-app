@@ -66,8 +66,14 @@
 **Interactive charts:**
 - Time period selector: 1 Month, 3 Months, 6 Months, 1 Year
 - Category filtering (toggle categories on/off)
-- Spending trends over time
+- **Line/Bar charts:** Spending trends over time
+- **Pie charts:** 
+  - Current month spending by category
+  - Budget allocation visualization
+  - Actual vs planned comparison
 - Average spending indicators
+- Budget threshold lines
+- Chart grouping options (subcategories separate or grouped)
 - Budget threshold lines
 - Chart grouping options (subcategories separate or grouped)
 

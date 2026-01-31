@@ -1,4 +1,4 @@
-# Home Budget App
+# Bellbooks
 
 A mobile-first web application for tracking expenses, managing budgets, and visualizing spending patterns.
 

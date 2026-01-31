@@ -4,8 +4,8 @@ import type { User, AuthResponse } from '../types/auth';
 
 interface AuthContextType {
   user: User | null;
-  login: (username: string, password: string) => Promise<void>;
-  register: (username: string, password: string) => Promise<void>;
+  login: (usernameOrEmail: string, password: string) => Promise<void>;
+  register: (username: string, email: string, password: string) => Promise<void>;
   logout: () => void;
   loading: boolean;
 }
@@ -25,15 +25,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setLoading(false);
   }, []);
 
-  const login = async (username: string, password: string) => {
-    const { data } = await api.post<AuthResponse>('/api/auth/login', { username, password });
+  const login = async (usernameOrEmail: string, password: string) => {
+    const { data } = await api.post<AuthResponse>('/api/auth/login', { usernameOrEmail, password });
     localStorage.setItem('token', data.token);
     localStorage.setItem('user', JSON.stringify(data.user));
     setUser(data.user);
   };
 
-  const register = async (username: string, password: string) => {
-    const { data } = await api.post<AuthResponse>('/api/auth/register', { username, password });
+  const register = async (username: string, email: string, password: string) => {
+    const { data } = await api.post<AuthResponse>('/api/auth/register', { username, email, password });
     localStorage.setItem('token', data.token);
     localStorage.setItem('user', JSON.stringify(data.user));
     setUser(data.user);

@@ -10,22 +10,31 @@ const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-key';
 
 export const register = async (req: Request, res: Response) => {
   try {
-    const { username, password } = registerSchema.parse(req.body);
+    const { username, email, password } = registerSchema.parse(req.body);
 
-    const existing = await prisma.user.findUnique({ where: { username } });
-    if (existing) {
-      return res.status(400).json({ error: 'Username already exists' });
+    const existingUser = await prisma.user.findFirst({
+      where: {
+        OR: [{ username }, { email }],
+      },
+    });
+
+    if (existingUser) {
+      return res.status(400).json({ 
+        error: existingUser.username === username 
+          ? 'Username already exists' 
+          : 'Email already exists' 
+      });
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
     const user = await prisma.user.create({
-      data: { username, passwordHash },
+      data: { username, email, passwordHash },
     });
 
     const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
 
     res.status(201).json({
-      user: { id: user.id, username: user.username },
+      user: { id: user.id, username: user.username, email: user.email },
       token,
     });
   } catch (error) {
@@ -39,9 +48,17 @@ export const register = async (req: Request, res: Response) => {
 
 export const login = async (req: Request, res: Response) => {
   try {
-    const { username, password } = loginSchema.parse(req.body);
+    const { usernameOrEmail, password } = loginSchema.parse(req.body);
 
-    const user = await prisma.user.findUnique({ where: { username } });
+    const user = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { username: usernameOrEmail },
+          { email: usernameOrEmail },
+        ],
+      },
+    });
+
     if (!user) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
@@ -54,7 +71,7 @@ export const login = async (req: Request, res: Response) => {
     const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
 
     res.json({
-      user: { id: user.id, username: user.username },
+      user: { id: user.id, username: user.username, email: user.email },
       token,
     });
   } catch (error) {
