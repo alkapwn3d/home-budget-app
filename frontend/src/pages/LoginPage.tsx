@@ -160,7 +160,7 @@ export default function LoginPage() {
               type="submit"
               disabled={loading}
               style={{ backgroundColor: '#00d9a3' }}
-              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg text-sm font-medium text-black hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00d9a3] disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+              className="px-4 py-2 rounded-lg text-black font-medium hover:opacity-90 transition-opacity"
             >
               {loading ? 'Loading...' : isLogin ? 'Sign in' : 'Sign up'}
             </button>

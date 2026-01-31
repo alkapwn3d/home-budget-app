@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import { PrismaClient } from '@prisma/client';
 import { registerSchema, loginSchema } from '../utils/validation';
 import type { AuthRequest } from '../middleware/auth';
+import { seedDefaultCategories } from '../services/seedCategories';
 
 const prisma = new PrismaClient();
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-key';
@@ -30,6 +31,9 @@ export const register = async (req: Request, res: Response) => {
     const user = await prisma.user.create({
       data: { username, email, passwordHash },
     });
+
+    // Seed default categories for new user
+    await seedDefaultCategories(user.id);
 
     const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
 

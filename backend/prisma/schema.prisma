@@ -43,15 +43,15 @@ model Category {
 }
 
 model Expense {
-  id          String   @id @default(uuid())
-  userId      String   @map("user_id")
-  categoryId  String?  @map("category_id")
-  amount      Int
-  date        DateTime @db.Date
-  notes       String?  @db.Text
-  isRecurring Boolean  @default(false) @map("is_recurring")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  id              String   @id @default(uuid())
+  userId          String   @map("user_id")
+  categoryId      String?  @map("category_id")
+  amount          Int
+  date            DateTime @db.Date
+  notes           String?  @db.Text
+  recurrencePeriod String  @default("once") @map("recurrence_period") @db.VarChar(20)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
 
   user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   category Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
