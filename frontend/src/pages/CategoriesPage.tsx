@@ -157,7 +157,7 @@ export default function CategoriesPage() {
                 className="block w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00d9a3] text-white"
                 placeholder={parentId ? "Subcategory name" : "Category name"}
               />
-              <div className="grid grid-cols-6 gap-3">
+              <div className="grid grid-cols-6 md:grid-cols-12 gap-3">
                 {COLOR_PALETTE.map(c => (
                   <button
                     key={c}
@@ -185,13 +185,14 @@ export default function CategoriesPage() {
             {categories.filter(c => !c.parentId).map(category => {
               const hasSubcategories = categories.some(c => c.parentId === category.id);
               const isExpanded = expandedIds.has(category.id);
+              const subcategoryCount = categories.filter(c => c.parentId === category.id).length;
               
               return (
                 <div key={category.id}>
                   {/* Parent Category */}
                   <div
                     style={{ backgroundColor: '#1a1a1a', borderColor: '#3a3a3a' }}
-                    className="border rounded-lg p-4 cursor-pointer hover:border-gray-500 transition-colors"
+                    className="border rounded-lg p-4 cursor-pointer hover:border-gray-500 transition-colors group"
                   >
                     <div 
                       className="flex justify-between items-center"
@@ -199,14 +200,17 @@ export default function CategoriesPage() {
                     >
                       <div className="flex items-center space-x-4">
                         {hasSubcategories && (
-                          <svg 
-                            className={`w-4 h-4 text-gray-400 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
-                            fill="none" 
-                            stroke="currentColor" 
-                            viewBox="0 0 24 24"
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
+                          <div className="flex items-center space-x-2">
+                            <svg 
+                              className={`w-4 h-4 text-gray-400 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
+                              fill="none" 
+                              stroke="currentColor" 
+                              viewBox="0 0 24 24"
+                            >
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                            </svg>
+                            <span className="text-xs text-gray-500">{subcategoryCount}</span>
+                          </div>
                         )}
                         <div
                           className="w-6 h-6 rounded-full flex-shrink-0"
@@ -215,7 +219,7 @@ export default function CategoriesPage() {
                         <span className="text-white font-medium">{category.name}</span>
                       </div>
                       <div 
-                        className="flex items-center space-x-2"
+                        className="md:opacity-0 md:group-hover:opacity-100 flex items-center space-x-2 transition-opacity"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
@@ -254,11 +258,11 @@ export default function CategoriesPage() {
                       <div
                         key={sub.id}
                         onClick={() => setSelectedId(selectedId === sub.id ? null : sub.id)}
-                        className="ml-10 mt-3 py-2 flex justify-between items-center cursor-pointer hover:text-white transition-colors"
+                        className="ml-10 mt-3 py-2 flex justify-between items-center cursor-pointer hover:text-white transition-colors group/sub"
                       >
                         <span className="text-gray-300 text-sm">{sub.name}</span>
-                        {selectedId === sub.id && (
-                          <div className="flex items-center space-x-2" onClick={(e) => e.stopPropagation()}>
+                        {(selectedId === sub.id || window.innerWidth >= 768) && (
+                          <div className="md:opacity-0 md:group-hover/sub:opacity-100 flex items-center space-x-2 transition-opacity" onClick={(e) => e.stopPropagation()}>
                             <button
                               onClick={() => handleEdit(sub)}
                               style={{ backgroundColor: '#2a2a2a', borderColor: '#00d9a3' }}

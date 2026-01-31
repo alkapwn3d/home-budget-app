@@ -1,103 +1,85 @@
-# Bellbooks
+# Bellbooks - Budget Tracking App
 
-A mobile-first web application for tracking expenses, managing budgets, and visualizing spending patterns.
+**Status:** Phase 3 Complete - Core functionality working
+
+A mobile-first budget tracking web application built for a 63-year-old user. Named in tribute to an accountant stepfather.
+
+## Current Features
+
+### ✅ Complete
+- **Authentication:** Register/login with username or email
+- **Categories:** Hierarchical categories with subcategories, color-coded, collapsible
+- **Expenses:** Track with amount, date, category, recurrence periods, optional description
+- **Income:** Track income with source and date
+- **Budgets:** Set monthly budgets per category
+- **Overview:** Visual spending summary with progress bars, month navigation
+- **Budget Management:** Set and view budgets
+
+### 🎨 UI/UX
+- Mobile-first design with bottom navigation
+- Desktop responsive with top navigation
+- Collapsible category selector (expands to show all, collapses to selected)
+- Custom scrollbars
+- Color palette picker (12 predefined colors)
+- Hover-only buttons on desktop
+- Large tap targets for accessibility
+- Dark theme with teal accent (#00d9a3)
+
+### 📱 Navigation
+- **Overview** - Spending summary with budget vs actual, navigate through months
+- **Budget** - Set monthly budgets per category
+- **Expenses** - Track and manage expenses
+- **Categories** - Manage categories and subcategories
 
 ## Tech Stack
 
 - **Runtime:** Bun
-- **Frontend:** React + TypeScript + Vite + TailwindCSS
+- **Frontend:** React + TypeScript + Vite + TailwindCSS v3
 - **Backend:** Express + TypeScript + Prisma
 - **Database:** PostgreSQL
-- **Testing:** Bun Test + Playwright
+- **Testing:** Vitest, Playwright (desktop + mobile), Bun Test
+
+## Quick Start
+
+```bash
+# Install dependencies
+bun install
+
+# Set up database
+cd backend && bun run db:push
+
+# Run dev servers
+bun run dev
+
+# Run tests
+bun run validate
+```
 
 ## Project Structure
 
 ```
-├── backend/          # Express API server
-├── frontend/         # React application
-├── e2e/             # Playwright E2E tests
-└── .kiro/           # Project requirements and documentation
+├── backend/          # Express API + Prisma
+├── frontend/         # React SPA
+├── e2e/             # Playwright tests
+└── .kiro/           # Requirements & steering docs
 ```
 
-## Setup
+## Design Principles
 
-### Prerequisites
+- **3-click rule:** Any feature accessible within 3 taps
+- **Simplicity:** Hide complexity until needed
+- **Focus:** Budget tracking is core, everything supports it
+- **Mobile-first:** Optimized for 63yo user on phone
+- **Consistency:** Same patterns everywhere
 
-- Bun installed
-- PostgreSQL running locally
+## Next Steps
 
-### Installation
-
-1. Install dependencies:
-```bash
-bun install
-```
-
-2. Set up backend environment:
-```bash
-cd backend
-cp .env.example .env
-# Edit .env with your database credentials
-```
-
-3. Set up database:
-```bash
-cd backend
-bun run db:push
-```
-
-### Development
-
-Run both frontend and backend:
-```bash
-bun run dev
-```
-
-Or run separately:
-```bash
-# Backend (http://localhost:3000)
-bun run dev:backend
-
-# Frontend (http://localhost:5173)
-bun run dev:frontend
-```
-
-### Testing
-
-```bash
-# Backend tests
-bun run test:backend
-
-# E2E tests
-bun run test:e2e
-
-# E2E tests with UI
-bun run test:e2e:ui
-```
-
-## Database
-
-```bash
-# Generate Prisma client
-cd backend && bun run db:generate
-
-# Push schema changes
-cd backend && bun run db:push
-
-# Create migration
-cd backend && bun run db:migrate
-
-# Open Prisma Studio
-cd backend && bun run db:studio
-```
+- Polish desktop experience (constrained widths, better layouts)
+- Add data visualization (charts)
+- Budget suggestions based on spending patterns
+- Export functionality
+- Performance optimizations
 
 ## Documentation
 
-See `.kiro/requirements/` for detailed project specifications:
-- `overview.md` - Project goals and scope
-- `tech-stack.md` - Technology choices
-- `features.md` - Feature descriptions
-- `database-schema.md` - Database structure
-- `api-endpoints.md` - API documentation
-- `ui-ux-design.md` - Design guidelines
-- `development-plan.md` - Implementation phases
+See `.kiro/requirements/` for detailed specifications and `.kiro/steering/` for design principles.

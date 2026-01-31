@@ -7,16 +7,15 @@ export default function OverviewPage() {
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
-  const now = new Date();
-  const currentMonth = now.getMonth() + 1;
-  const currentYear = now.getFullYear();
+  const [currentMonth, setCurrentMonth] = useState(new Date().getMonth() + 1);
+  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
 
   useEffect(() => {
     fetchBudgets();
-  }, []);
+  }, [currentMonth, currentYear]);
 
   const fetchBudgets = async () => {
+    setLoading(true);
     try {
       const { data } = await api.get<{ budgets: Budget[] }>(`/api/budgets?month=${currentMonth}&year=${currentYear}`);
       setBudgets(data.budgets);
@@ -25,6 +24,38 @@ export default function OverviewPage() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const goToPreviousMonth = () => {
+    if (currentMonth === 1) {
+      setCurrentMonth(12);
+      setCurrentYear(currentYear - 1);
+    } else {
+      setCurrentMonth(currentMonth - 1);
+    }
+  };
+
+  const goToNextMonth = () => {
+    const now = new Date();
+    const currentActualMonth = now.getMonth() + 1;
+    const currentActualYear = now.getFullYear();
+    
+    // Don't go into the future
+    if (currentYear === currentActualYear && currentMonth >= currentActualMonth) {
+      return;
+    }
+    
+    if (currentMonth === 12) {
+      setCurrentMonth(1);
+      setCurrentYear(currentYear + 1);
+    } else {
+      setCurrentMonth(currentMonth + 1);
+    }
+  };
+
+  const isCurrentMonth = () => {
+    const now = new Date();
+    return currentMonth === now.getMonth() + 1 && currentYear === now.getFullYear();
   };
 
   const totalBudget = budgets.reduce((sum, b) => sum + b.amount, 0);
@@ -48,9 +79,28 @@ export default function OverviewPage() {
 
       <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <div className="px-4 sm:px-0">
-          <h2 className="text-xl font-bold text-white mb-4">
-            {new Date(currentYear, currentMonth - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-          </h2>
+          <div className="flex items-center justify-between mb-4">
+            <button
+              onClick={goToPreviousMonth}
+              className="p-2 text-gray-400 hover:text-white transition-colors"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <h2 className="text-xl font-bold text-white">
+              {new Date(currentYear, currentMonth - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+            </h2>
+            <button
+              onClick={goToNextMonth}
+              disabled={isCurrentMonth()}
+              className="p-2 text-gray-400 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
 
           {error && (
             <div className="mb-4 bg-red-900/20 border border-red-800 text-red-400 px-4 py-3 rounded-lg">

@@ -10,6 +10,7 @@ export default function DashboardPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [showSetBudget, setShowSetBudget] = useState(false);
+  const [categoryExpanded, setCategoryExpanded] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [budgetAmount, setBudgetAmount] = useState('');
   const [error, setError] = useState('');
@@ -78,10 +79,6 @@ export default function DashboardPage() {
       <Navigation />
       <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <div className="px-4 sm:px-0">
-          <h2 className="text-xl font-bold text-white mb-4">
-            {new Date(currentYear, currentMonth - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-          </h2>
-
           {!showSetBudget ? (
             <button
               onClick={() => setShowSetBudget(true)}
@@ -119,30 +116,57 @@ export default function DashboardPage() {
           {showSetBudget && (
             <form id="budget-form" onSubmit={handleSetBudget} className="mb-6 p-4 rounded-lg" style={{ backgroundColor: '#1a1a1a', borderColor: '#3a3a3a', border: '1px solid' }}>
               <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-2">
-                  {categories.map(cat => (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat.id)}
-                      style={{ 
-                        backgroundColor: selectedCategory === cat.id ? cat.color : '#2a2a2a',
-                        borderColor: selectedCategory === cat.id ? cat.color : '#3a3a3a'
-                      }}
-                      className="p-3 border rounded-lg text-left transition-colors"
-                    >
-                      <div className="flex items-center space-x-2">
+                {!categoryExpanded && selectedCategory ? (
+                  <button
+                    type="button"
+                    onClick={() => setCategoryExpanded(true)}
+                    style={{ backgroundColor: '#2a2a2a', borderColor: '#3a3a3a' }}
+                    className="w-full p-3 border rounded-lg text-left transition-colors hover:border-gray-500"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
                         <div
-                          className="w-3 h-3 rounded-full flex-shrink-0"
-                          style={{ backgroundColor: cat.color }}
+                          className="w-4 h-4 rounded-full flex-shrink-0"
+                          style={{ backgroundColor: categories.find(c => c.id === selectedCategory)?.color }}
                         />
-                        <span className={`text-sm ${selectedCategory === cat.id ? 'text-black font-medium' : 'text-white'}`}>
-                          {cat.name}
+                        <span className="text-sm text-white">
+                          {categories.find(c => c.id === selectedCategory)?.name}
                         </span>
                       </div>
-                    </button>
-                  ))}
-                </div>
+                      <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                  </button>
+                ) : (
+                  <div className="max-h-48 overflow-y-auto border rounded-lg custom-scrollbar" style={{ backgroundColor: '#2a2a2a', borderColor: '#3a3a3a' }}>
+                    {categories.map(cat => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory(cat.id);
+                          setCategoryExpanded(false);
+                        }}
+                        style={{ 
+                          backgroundColor: selectedCategory === cat.id ? cat.color : 'transparent',
+                          borderBottomColor: '#3a3a3a'
+                        }}
+                        className="w-full p-3 border-b last:border-b-0 text-left transition-colors hover:bg-gray-800"
+                      >
+                        <div className="flex items-center space-x-3">
+                          <div
+                            className="w-4 h-4 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: cat.color }}
+                          />
+                          <span className={`text-sm ${selectedCategory === cat.id ? 'text-black font-medium' : 'text-white'}`}>
+                            {cat.name}
+                          </span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <input
                   type="number"
                   required
